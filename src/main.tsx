@@ -15,6 +15,13 @@ window.addEventListener("contextmenu", (e) => {
   if (!target?.closest("input, textarea")) e.preventDefault();
 });
 
+// Mode demo untuk screenshot README (dev saja; tidak ikut build rilis).
+const params = new URLSearchParams(window.location.search);
+if (import.meta.env.DEV && params.has("demo")) {
+  const { setupDemo } = await import("@/dev/demo");
+  await setupDemo(params);
+}
+
 createRoot(root).render(
   <StrictMode>
     <Providers>

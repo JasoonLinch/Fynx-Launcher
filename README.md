@@ -5,6 +5,27 @@ Satu binary native (Tauri 2 + Rust) — tanpa helper .exe terpisah dan tanpa men
 
 > Tidak berafiliasi dengan, didukung, atau disponsori oleh Roblox Corporation.
 
+![Halaman Accounts — kartu akun dengan thumbnail live, status, dan metrik](docs/screenshots/accounts.png)
+
+<details open>
+<summary><b>Screenshot lainnya</b></summary>
+
+| | |
+|---|---|
+| **Command palette** (`Ctrl+K`) — cari akun, game, halaman, setting | **Games** — chart Top Playing / Rated / Earning, favorit |
+| ![Command palette](docs/screenshots/palette.png) | ![Games](docs/screenshots/games.png) |
+| **Groups** — launch banyak akun ke server sama / acak / terdekat | **Mixer** — volume, FPS cap, dan kualitas grafik per instance |
+| ![Groups](docs/screenshots/groups.png) | ![Mixer](docs/screenshots/mixer.png) |
+| **Performance** — grafik live & Resource Governor | **Automation** — Anti-AFK, layout jendela, tracking, jadwal |
+| ![Performance](docs/screenshots/performance.png) | ![Automation](docs/screenshots/automation.png) |
+| **Logs** — live, filter, `Ctrl+F`, ekspor | **Settings** — tray, autostart, notifikasi, 12 tema |
+| ![Logs](docs/screenshots/logs.png) | ![Settings](docs/screenshots/settings.png) |
+
+</details>
+
+> Screenshot memakai **data contoh** (nama akun & game karangan) dari mode demo:
+> jalankan `pnpm dev` lalu buka `http://localhost:1420/?demo&page=accounts`.
+
 ## Fitur
 
 - **Akun** — login lewat jendela Roblox resmi atau tempel cookie; cookie dienkripsi DPAPI

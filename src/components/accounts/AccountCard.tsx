@@ -31,6 +31,9 @@ type Props = ItemHandlers & {
   actions: AccountActions;
 };
 
+/** Di atas thumbnail terang, chip kaca tembus pandang sulit dibaca → beri dasar gelap. */
+const ON_IMAGE = "[&>*]:bg-black/65! [&>*]:backdrop-blur-sm";
+
 export function AccountCard({
   account: a,
   selected,
@@ -73,14 +76,26 @@ export function AccountCard({
           style={{ background: accountBackdrop(a.username) }}
         >
           {thumb ? (
-            <img src={thumb} alt="" className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+            <img
+              src={thumb}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+              draggable={false}
+            />
           ) : (
             <AccountAvatar account={a} size={58} />
           )}
-          <div className="absolute top-2 left-2 flex max-w-[calc(100%-40px)] flex-wrap gap-1">
+          <div
+            className={cn(
+              "absolute top-2 left-2 flex max-w-[calc(100%-40px)] flex-wrap gap-1",
+              thumb && ON_IMAGE,
+            )}
+          >
             <StatusBadge account={a} live={live} />
           </div>
-          <div className="absolute right-2 bottom-2 flex flex-wrap justify-end gap-1">
+          <div
+            className={cn("absolute right-2 bottom-2 flex flex-wrap justify-end gap-1", thumb && ON_IMAGE)}
+          >
             <SecondaryBadges live={live} />
           </div>
           <SelectCheck
