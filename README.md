@@ -46,11 +46,16 @@ Satu binary native (Tauri 2 + Rust) — tanpa helper .exe terpisah dan tanpa men
 
 ## Instalasi
 
-Unduh salah satu dari halaman rilis:
+[![Unduh versi terbaru](https://img.shields.io/github/v/release/JasoonLinch/Fynx-Launcher?label=Unduh&style=for-the-badge)](https://github.com/JasoonLinch/Fynx-Launcher/releases/latest)
 
-- `Fynx Launcher_x.y.z_x64-setup.exe` — installer (NSIS). Memasang WebView2 otomatis bila belum ada.
-- `fynx-launcher.exe` — portable, cukup dijalankan. Butuh **WebView2 Runtime**
+Unduh salah satu dari [halaman rilis](https://github.com/JasoonLinch/Fynx-Launcher/releases/latest):
+
+- `FynxLauncher_x.y.z_x64-setup.exe` — **disarankan**, installer (NSIS). Memasang WebView2 otomatis bila belum ada.
+- `FynxLauncher_x.y.z_x64_portable.exe` — portable, cukup dijalankan. Butuh **WebView2 Runtime**
   (sudah bawaan Windows 11 dan Windows 10 yang ter-update).
+
+Aplikasi belum di-code-sign, jadi Windows SmartScreen bisa memperingatkan —
+klik **More info → Run anyway**. Cocokkan file dengan `SHA256SUMS.txt` bila ragu.
 
 Data aplikasi (database, log) ada di `%APPDATA%\FynxLauncher\`.
 
