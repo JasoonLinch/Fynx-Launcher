@@ -1,0 +1,84 @@
+/* Design tokens Liquid Glass — sumber kebenaran warna, radius, dan font (spec §12.2). */
+:root {
+  --bg-base: #07080c;
+  --bg-gradient:
+    radial-gradient(1200px 800px at 15% 0%, #1b2440 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, #2a1838 0%, transparent 55%), #07080c;
+  /* Versi tembus pandang untuk dilapis di atas Mica/Acrylic. */
+  --bg-overlay:
+    radial-gradient(1200px 800px at 15% 0%, rgba(27, 36, 64, 0.85) 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, rgba(42, 24, 56, 0.8) 0%, transparent 55%), rgba(7, 8, 12, 0.55);
+
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --glass-fill-strong: rgba(255, 255, 255, 0.1);
+  --glass-fill-hover: rgba(255, 255, 255, 0.09);
+  --glass-fill-solid: #161a24; /* dipakai saat "Reduce transparency" */
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    transparent 100%
+  );
+  --glass-blur: 28px;
+  --glass-saturate: 180%;
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-glow: rgba(255, 255, 255, 0.12);
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --text-1: rgba(255, 255, 255, 0.95);
+  --text-2: rgba(255, 255, 255, 0.65);
+  --text-3: rgba(255, 255, 255, 0.52); /* spec 0.4 → dinaikkan agar kontras ≥ 4.5:1 */
+
+  --accent: #0a84ff;
+  --accent-strong: #0a6fd8; /* aksen untuk latar tombol (kontras teks putih ≥ 4.5:1) */
+  --on-accent: #ffffff;
+  --accent-text: var(--accent); /* aksen untuk teks kecil */
+  --success: #30d158;
+  --warning: #ffd60a;
+  --danger: #ff453a;
+  --purple: #bf5af2;
+  --toggle-off: rgba(120, 120, 128, 0.36);
+
+  --font: "Inter Variable", "Inter", "SF Pro Display", "Segoe UI Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  --titlebar-h: 52px;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-base: #eef1f7;
+  --bg-gradient:
+    radial-gradient(1200px 800px at 15% 0%, #d9e4ff 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, #f1dcf6 0%, transparent 55%), #eef1f7;
+  --bg-overlay:
+    radial-gradient(1200px 800px at 15% 0%, rgba(217, 228, 255, 0.85) 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, rgba(241, 220, 246, 0.8) 0%, transparent 55%),
+    rgba(238, 241, 247, 0.6);
+  --glass-fill: rgba(255, 255, 255, 0.55);
+  --glass-fill-strong: rgba(255, 255, 255, 0.72);
+  --glass-fill-hover: rgba(255, 255, 255, 0.65);
+  --glass-fill-solid: #ffffff;
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, transparent 45%);
+  --glass-shadow: 0 10px 30px rgba(30, 40, 70, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --glass-glow: rgba(255, 255, 255, 0.6);
+  --text-1: rgba(0, 0, 0, 0.88);
+  --text-2: rgba(0, 0, 0, 0.6);
+  --text-3: rgba(0, 0, 0, 0.56); /* dinaikkan agar kontras ≥ 4.5:1 */
+  --accent: #0071e3; /* sedikit lebih gelap agar kontras teks putih ≥ 4.5:1 */
+  --accent-text: var(--accent-strong);
+  /* Warna semantik versi gelap: warna dark-mode (mis. kuning #ffd60a) hanya ~1.4:1 di latar terang. */
+  --success: #1c7030;
+  --warning: #9a5a00;
+  --danger: #c4001a;
+  --purple: #7d3fa0;
+  color-scheme: light;
+}

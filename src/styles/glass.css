@@ -1,0 +1,105 @@
+/* Kelas dasar kaca (spec §12.3). */
+.glass {
+  position: relative;
+  isolation: isolate; /* highlight ::before tetap di bawah konten */
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glass-highlight);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.glass-strong {
+  background: var(--glass-fill-strong);
+}
+
+/* Kilau yang mengikuti kursor. */
+.glass-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    var(--glass-glow),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.glass-interactive:hover::after {
+  opacity: 1;
+}
+
+/* Status instance (dipakai mulai Fase 1). */
+.glow-running {
+  box-shadow:
+    0 0 0 1.5px var(--success),
+    0 0 24px rgba(48, 209, 88, 0.25),
+    var(--glass-shadow);
+}
+.pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+/* Reduce transparency: blur dimatikan, fill solid (PC lemah / aksesibilitas). */
+html[data-reduce-transparency="true"] .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--glass-fill-solid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot {
+    animation: none;
+  }
+  .glass-interactive::after {
+    transition: none;
+  }
+}
+
+/* Slider kaca. --pct diisi dari komponen. */
+.glass-range {
+  appearance: none;
+  background: transparent;
+}
+.glass-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) var(--pct, 0%), var(--toggle-off) var(--pct, 0%));
+}
+.glass-range::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.glass-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
